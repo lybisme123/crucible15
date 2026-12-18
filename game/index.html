@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUCIBLE15 — Forge Fifteen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="CRUCIBLE15 card game">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">15</span><div><strong>CRUCIBLE15</strong><small>forge fifteen · burn brighter</small></div></div>
+    <div class="top-stats">
+      <span id="roundLabel">Heat 1 / 7</span>
+      <span id="scoreLabel">Crucibles 0</span>
+      <button id="soundBtn" class="ghost" type="button">Sound on</button>
+      <button id="shotBtn" class="ghost" type="button">Export PNG</button>
+    </div>
+  </header>
+
+  <section class="fighter rival" aria-label="Rival">
+    <div class="portrait rival-face" aria-hidden="true">♞</div>
+    <div class="fighter-main">
+      <div class="fighter-head"><h2 id="rivalName">Vesper, the Cold Smith</h2><span id="rivalIntent" class="intent">intent: watching your coals</span></div>
+      <div class="bar"><i id="rivalHpBar"></i></div>
+      <div class="fighter-meta"><span id="rivalHp">HP 30 / 30</span><span id="rivalShield">Shield 0</span><span id="rivalHeat">Heat —</span></div>
+    </div>
+    <div id="rivalHand" class="backs" aria-label="Rival hand, face down"></div>
+  </section>
+
+  <section class="table" aria-label="Crucible table">
+    <div class="crucible-wrap">
+      <div class="crucible-label">RIVAL CRUCIBLE</div>
+      <div id="rivalSlots" class="slots small"></div>
+    </div>
+    <div class="center-orb" aria-live="polite">
+      <div id="orbTotal">0</div>
+      <div id="orbWord">choose up to 3 cards</div>
+      <div id="comboLabel">exact 15 = CRUCIBLE!</div>
+    </div>
+    <div class="crucible-wrap">
+      <div class="crucible-label">YOUR CRUCIBLE</div>
+      <div id="playerSlots" class="slots small"></div>
+    </div>
+  </section>
+
+  <section class="fighter player" aria-label="You">
+    <div class="portrait player-face" aria-hidden="true">♜</div>
+    <div class="fighter-main">
+      <div class="fighter-head"><h2>You, the Fifteen Smith</h2><span id="energyLabel" class="intent">Energy ◆◆◆◆◆◆</span></div>
+      <div class="bar player-bar"><i id="playerHpBar"></i></div>
+      <div class="fighter-meta"><span id="playerHp">HP 30 / 30</span><span id="playerShield">Shield 0</span><span id="playerHeat">Heat —</span></div>
+    </div>
+    <div class="actions">
+      <button id="redrawBtn" type="button">Redraw hand <kbd>R</kbd></button>
+      <button id="clearBtn" type="button">Clear <kbd>C</kbd></button>
+      <button id="lockBtn" class="primary" type="button">Lock the forge <kbd>Enter</kbd></button>
+    </div>
+  </section>
+
+  <section aria-label="Your hand">
+    <div id="hand" class="hand"></div>
+    <p class="hint">Click cards or press <kbd>1</kbd>–<kbd>5</kbd>. Raw total over 15 cracks your crucible. Pairs, runs and flushes add heat. Suits bite back: Ember burns, Tide mends, Thorn shields, Star feeds energy.</p>
+  </section>
+
+  <aside id="log" class="log" aria-live="polite"></aside>
+</main>
+
+<div id="overlay" class="overlay">
+  <div class="panel">
+    <div class="kicker">an original card duel in seven heats</div>
+    <h1>CRUCIBLE<span>15</span></h1>
+    <p class="tagline">Forge exactly fifteen. One point more and the vessel cracks.</p>
+    <div class="rules-grid">
+      <div><b>Pick ≤ 3 cards</b><span>Costs are paid from 6 energy each heat.</span></div>
+      <div><b>Hit 15 raw</b><span>CRUCIBLE! +6 heat, heal 3, bells ring.</span></div>
+      <div><b>Make combos</b><span>Pair +2 · run +4 · flush +3 · trio +5.</span></div>
+      <div><b>Out-heat Vesper</b><span>Higher heat wounds the other smith.</span></div>
+    </div>
+    <div id="overlayBody"></div>
+    <button id="startBtn" class="primary big" type="button">Light the forge</button>
+    <p class="tiny">Keyboard + mouse · offline · no account · sound synthesized live</p>
+  </div>
+</div>
+
+<div id="boonOverlay" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker">the coals offer a boon</div>
+    <h2 class="boon-title">Choose one gift</h2>
+    <div id="boons" class="boons"></div>
+    <p class="tiny">Press 1, 2 or 3 — then the next heat begins.</p>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
